@@ -1,0 +1,139 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #faf6ef;
+  --color-card: #ffffff;
+  --color-ink: #2b2420;
+  --color-muted: #6b6158;
+  --color-line: #e6dccf;
+  --color-accent: #9a3412;
+  --color-accent-strong: #7c2d12;
+  --color-accent-soft: #fbeee5;
+  --color-ok: #3f6212;
+  --color-ok-soft: #eef5e1;
+  --color-info: #1e40af;
+  --color-info-soft: #e8eefc;
+  --color-note: #92400e;
+  --color-note-soft: #fdf3dc;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+  input,
+  textarea,
+  select {
+    @apply rounded-lg border border-line bg-white px-3 py-2 text-ink;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    @apply text-muted/70;
+  }
+  dialog::backdrop {
+    background: rgb(43 36 32 / 0.6);
+  }
+}
+
+@layer components {
+  .btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-danger {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-base font-medium transition-colors select-none disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-accent text-white hover:bg-accent-strong;
+  }
+  .btn-secondary {
+    @apply border border-line bg-white text-ink hover:bg-accent-soft;
+  }
+  .btn-ghost {
+    @apply text-ink hover:bg-accent-soft;
+  }
+  .btn-danger {
+    @apply border border-red-200 bg-white text-red-800 hover:bg-red-50;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-card;
+  }
+  .chip {
+    @apply inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-full border border-line bg-white px-3 py-1 text-sm select-none hover:border-accent;
+  }
+  .chip.chip-active {
+    @apply border-accent bg-accent text-white hover:bg-accent-strong;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-muted;
+  }
+}
+
+/* Druckansicht für einzelne Rezepte */
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 16mm 18mm;
+  }
+  body {
+    background: white;
+    font-size: 11pt;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-stack {
+    display: block !important;
+  }
+  .print-stack > * + * {
+    margin-top: 7mm;
+  }
+  .print-ingredients {
+    column-count: 2;
+    column-gap: 10mm;
+  }
+  .print-ingredients li,
+  .print-avoid-break {
+    break-inside: avoid;
+  }
+  .print-photo:not(.print-include) {
+    display: none !important;
+  }
+  .print-originals:not(.print-include) {
+    display: none !important;
+  }
+  .print-photo img {
+    max-height: 70mm;
+    width: auto;
+  }
+  .print-originals img {
+    max-height: 120mm;
+    width: auto;
+  }
+  a[href^='http']::after {
+    content: '';
+  }
+}
+
+.print-only {
+  display: none;
+}
